@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerCompass AI — AI-Powered Career Development Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>CareerCompass AI</h1>
+          <p class="subtitle">UnsaidTalks Hackathon MVP • Personalized Career &amp; Skill Engine</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="readiness-pill" title="Calculated from skill coverage and completed roadmap tasks">
+          <span>Readiness:</span>
+          <strong id="readinessScore">0%</strong>
+        </div>
+        <button id="resetDemoBtn" class="btn btn-ghost" type="button">Reset Profile</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-grid">
+      <!-- Left Column: Onboarding & Profile -->
+      <aside class="panel onboarding-panel">
+        <div class="panel-header">
+          <h2>1. Student Onboarding</h2>
+          <span class="badge">Profile</span>
+        </div>
+
+        <form id="profileForm" class="stack-form">
+          <div class="field">
+            <label for="studentName">Student Name</label>
+            <input id="studentName" type="text" value="Aarav Sharma" required />
+          </div>
+
+          <div class="field">
+            <label for="education">Education &amp; Year</label>
+            <input id="education" type="text" value="B.Tech Computer Science, 2nd Year" required />
+          </div>
+
+          <div class="field">
+            <label for="interests">Interests (comma-separated)</label>
+            <input id="interests" type="text" value="Artificial Intelligence, Problem Solving, Data" required />
+          </div>
+
+          <div class="field">
+            <label for="currentSkills">Current Skills (comma-separated)</label>
+            <input id="currentSkills" type="text" value="Python, Basic Mathematics" required />
+          </div>
+
+          <div class="field">
+            <label for="targetRole">Target Career Role</label>
+            <select id="targetRole">
+              <option value="auto">Not Sure — Recommend Best Paths</option>
+              <option value="AI/ML Engineer" selected>AI/ML Engineer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value="Data Scientist">Data Scientist</option>
+              <option value="Cloud & DevOps Engineer">Cloud &amp; DevOps Engineer</option>
+            </select>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="weeklyHours">Hours / Week</label>
+              <input id="weeklyHours" type="number" min="2" max="50" value="10" required />
+            </div>
+
+            <div class="field">
+              <label for="timelineWeeks">Timeline (Weeks)</label>
+              <input id="timelineWeeks" type="number" min="4" max="36" value="12" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="geminiKey">Optional Gemini API Key (Live AI Mode)</label>
+            <input id="geminiKey" type="password" placeholder="Leave blank for instant built-in AI engine" />
+            <small class="hint">Works offline/instantly with built-in AI synthesis; add a key for live Gemini responses.</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">
+            Generate AI Career Plan
+          </button>
+        </form>
+      </aside>
+
+      <!-- Right Column: Interactive Workspace -->
+      <section class="panel workspace-panel">
+        <nav class="tabs" role="tablist" aria-label="Career platform sections">
+          <button class="tab-btn active" data-tab="overview" type="button">Overview &amp; Gaps</button>
+          <button class="tab-btn" data-tab="assessment" type="button">Skill Assessment</button>
+          <button class="tab-btn" data-tab="roadmap" type="button">Learning Roadmap</button>
+          <button class="tab-btn" data-tab="projects" type="button">Projects &amp; Prep</button>
+          <button class="tab-btn" data-tab="mentor" type="button">AI Mentor Chat</button>
+        </nav>
+
+        <!-- TAB 1: OVERVIEW & SKILL GAPS -->
+        <div id="tab-overview" class="tab-content active">
+          <div id="studentSummaryBanner" class="banner"></div>
+
+          <div class="section-block">
+            <h3>Recommended Career Paths</h3>
+            <div id="careerPathsGrid" class="cards-grid"></div>
+          </div>
+
+          <div class="two-col-wide">
+            <div class="card">
+              <h3>Existing Strengths</h3>
+              <div id="existingSkillsChips" class="chips"></div>
+            </div>
+
+            <div class="card">
+              <h3>Identified Skill Gaps</h3>
+              <div id="skillGapsChips" class="chips"></div>
+            </div>
+          </div>
+
+          <div class="card ai-insight-box">
+            <div class="card-top">
+              <h3>AI Career Synthesis &amp; Next Action</h3>
+              <button id="refreshAiBriefBtn" class="btn btn-secondary btn-sm" type="button">Regenerate Insight</button>
+            </div>
+            <p id="aiSynthesisText"></p>
+          </div>
+        </div>
+
+        <!-- TAB 2: SKILL ASSESSMENT -->
+        <div id="tab-assessment" class="tab-content">
+          <div class="section-header-row">
+            <div>
+              <h3>Interactive Skill Self-Assessment</h3>
+              <p class="muted">Adjust proficiency (0–100%) to update your skill gaps and readiness score in real time.</p>
+            </div>
+            <button id="saveAssessmentBtn" class="btn btn-primary btn-sm" type="button">Recalculate Gaps</button>
+          </div>
+
+          <div id="assessmentSliders" class="assessment-list"></div>
+        </div>
+
+        <!-- TAB 3: PERSONALIZED LEARNING ROADMAP -->
+        <div id="tab-roadmap" class="tab-content">
+          <div class="section-header-row">
+            <div>
+              <h3>Personalized Learning Roadmap</h3>
+              <p id="roadmapMeta" class="muted"></p>
+            </div>
+            <div class="progress-summary">
+              <span id="milestoneCounter">0 / 0 Milestones Done</span>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div id="roadmapProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div id="roadmapModules" class="roadmap-list"></div>
+        </div>
+
+        <!-- TAB 4: PRACTICAL PROJECTS & INTERVIEW PREP -->
+        <div id="tab-projects" class="tab-content">
+          <div class="section-block">
+            <h3>Recommended Portfolio Projects</h3>
+            <div id="projectsGrid" class="cards-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>Role-Focused Interview &amp; Opportunity Prep</h3>
+            <div id="interviewPrepList" class="prep-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: AI MENTOR COPILOT -->
+        <div id="tab-mentor" class="tab-content">
+          <div class="chat-box">
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="quick-prompts">
+              <button type="button" class="chip-btn" data-prompt="Why should I pick this career path and what should I do this week?">This week's action plan</button>
+              <button type="button" class="chip-btn" data-prompt="Which portfolio project will impress recruiters most for my target role?">Best portfolio project</button>
+              <button type="button" class="chip-btn" data-prompt="Give me 3 interview questions and how to answer them for my target role.">Mock interview prep</button>
+            </div>
+            <form id="chatForm" class="chat-input-row">
+              <input id="chatInput" type="text" placeholder="Ask your AI career mentor anything..." required />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
